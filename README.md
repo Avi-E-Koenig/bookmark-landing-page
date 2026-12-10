@@ -45,7 +45,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [Bookmark landing page in Tailwind v4 with APG tabs and a dialog menu](https://www.frontendmentor.io/solutions/bookmark-landing-page-in-tailwind-v4-with-apg-tabs-and-a-dialog-menu-x-3zCMOehB)
 - Repository URL: [github.com/Avi-E-Koenig/bookmark-landing-page](https://github.com/Avi-E-Koenig/bookmark-landing-page)
 - Live Site URL: [avi-e-koenig.github.io/bookmark-landing-page](https://avi-e-koenig.github.io/bookmark-landing-page/)
 
@@ -96,6 +96,7 @@ The CSS frameworks article lists three; each had an answer here:
 ### The tabs, the FAQ and the menu
 
 - **Features tabs** follow the [WAI-ARIA tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) with automatic activation: Left/Right arrows (wrapping), Home and End, roving `tabindex` so only the selected tab is a Tab stop, and each panel labelled by its tab. Without JavaScript the tablist stays `hidden` and all three panels show one after another. All three illustrations share one box sized from the Figma frame, and the blue pill behind them is sized in container query units (`cqw`) of that box, so it stays put when the tab changes and scales with the screen.
+  The three panels are written out in full in the HTML rather than rendered from data. That repeats the panel structure three times, but it is what makes the no-JS fallback work; with three static panels, keeping them in step costs less than a render function plus a separate fallback.
 - **FAQ** is `<details>`/`<summary>`: keyboard, open/closed state for screen readers and a no-JS fallback, with no script. The default marker is replaced by the design's arrow, which turns and goes red when open.
 - **Menu**: below 1024px a button opens a `<dialog>` with `showModal()`, so the browser handles the focus trap, Escape and returning focus to the button. The links close it so the page can scroll to the section, and widening to desktop closes it too.
 
