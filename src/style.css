@@ -234,6 +234,18 @@
   }
 }
 
+@utility download-card {
+  padding-block: 3rem 2rem;
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+/* The starter's bg-dots.svg as a full-width dotted line along the top edge */
+@utility dotted-rule {
+  background: url('../images/bg-dots.svg') repeat-x top left / auto 4px;
+}
+
 @utility social-link {
   display: grid;
   place-items: center;
