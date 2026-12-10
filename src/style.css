@@ -1,0 +1,81 @@
+@import '@fontsource/rubik/300.css';
+@import '@fontsource/rubik/400.css';
+@import '@fontsource/rubik/500.css';
+@import '@fontsource/rubik/500-italic.css';
+@import '@fontsource/rubik/600.css';
+@import 'tailwindcss';
+
+/*
+ * Design tokens from the Figma file. Each one becomes a utility:
+ * --color-blue-600 → bg-blue-600 / text-blue-600, --text-heading-lg → text-heading-lg, ...
+ * `initial` drops Tailwind's default palette and font sizes, so only design values exist.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-blue-600: #5267df;
+  --color-blue-950: #242a45;
+  --color-grey-50: #f7f7f7;
+  --color-grey-600: #5b6074;
+
+  /* Design red #fa5959 is 3.16:1 on white: kept for borders and bars (non-text, 3:1),
+     text and text backgrounds use the darker red (4.52:1). See README. */
+  --color-red-400: #fa5959;
+  --color-red-600: #cd4949;
+
+  /* Design grey text is navy at 50% (#9294a2, 3.01:1); navy at 65% passes AA (4.57:1). */
+  --color-muted: #717586;
+  --color-divider: rgb(36 42 69 / 15%);
+  --color-tab-line: rgb(73 93 207 / 20%);
+
+  --font-*: initial;
+  --font-sans: 'Rubik', system-ui, sans-serif;
+
+  /* Figma "Text Preset" 1-7: size, line height, tracking */
+  --text-*: initial;
+  --text-display: 3rem;
+  --text-display--line-height: 1.1;
+  --text-heading: 2rem;
+  --text-heading--line-height: 1.25;
+  --text-heading--letter-spacing: -0.1px;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: 0.25px;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.55;
+  --text-tab: 1rem;
+  --text-tab--line-height: 1.1;
+  --text-tab--letter-spacing: 0.5px;
+  --text-answer: 1rem;
+  --text-answer--line-height: 2.25;
+  --text-answer--letter-spacing: 0.5px;
+  --text-small: 0.875rem;
+  --text-small--line-height: 2;
+  --text-small--letter-spacing: 0.25px;
+  --text-eyebrow: 0.875rem;
+  --text-eyebrow--line-height: 3;
+  --text-eyebrow--letter-spacing: 5px;
+  --text-error: 0.625rem;
+  --text-error--line-height: 1.2;
+  --text-error--letter-spacing: 0.25px;
+
+  --radius-button: 5px;
+  --radius-card: 15px;
+  --radius-pill: 316.5px;
+
+  --shadow-card: 0 10px 10px rgb(73 93 207 / 5%);
+  --shadow-button: 0 8px 4px rgb(73 93 207 / 5%);
+
+  /* Figma frames: 375 mobile, 768 tablet, 1440 desktop */
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-white);
+    color: var(--color-blue-950);
+    font-family: var(--font-sans);
+  }
+}
