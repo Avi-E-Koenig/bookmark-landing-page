@@ -133,6 +133,39 @@
       </dialog>
     </header>
 
-    <main></main>
+    <main>
+      <section
+        class="wrapper mt-20 grid items-center gap-12 text-center lg:mt-28 lg:grid-cols-[minmax(0,33.75rem)_minmax(0,1fr)] lg:gap-16 lg:text-left"
+        aria-labelledby="hero-title"
+      >
+        <div>
+          <h1 id="hero-title" class="text-display-sm font-medium md:text-display">
+            A Simple Bookmark Manager
+          </h1>
+          <p class="mt-4 text-body-sm text-muted md:text-body lg:mt-6">
+            A clean and simple interface to organize your favourite websites. Open a new browser tab
+            and see your sites load instantly. Try it for free.
+          </p>
+          <div class="mt-8 flex flex-wrap justify-center gap-3.5 md:gap-4 lg:justify-start">
+            <a class="btn btn-blue" href="#download">Get it on Chrome</a>
+            <a class="btn btn-grey" href="#download">Get it on Firefox</a>
+          </div>
+        </div>
+
+        <!-- Decorative: the blue pill sits behind the illustration and runs
+             off the right edge (body clips the overflow) -->
+        <div
+          class="relative isolate -order-1 before:absolute before:top-[29%] before:left-[23.5%] before:-z-10 before:h-[75.5%] before:w-screen before:rounded-l-pill before:bg-blue-600 lg:order-none"
+        >
+          <img
+            class="w-full lg:w-[min(41rem,calc(100%+max(0px,(100vw-69.375rem)/2)))] lg:max-w-none"
+            src="./images/illustration-hero.svg"
+            alt=""
+            width="657"
+            height="466"
+          />
+        </div>
+      </section>
+    </main>
   </body>
 </html>

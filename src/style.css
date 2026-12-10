@@ -31,16 +31,22 @@
   --font-*: initial;
   --font-sans: 'Rubik', system-ui, sans-serif;
 
-  /* Figma "Text Preset" 1-7: size, line height, tracking */
+  /* Figma "Text Preset" 1-7 (+ mobile presets as -sm): size, line height, tracking */
   --text-*: initial;
+  --text-display-sm: 1.875rem;
+  --text-display-sm--line-height: 1.35;
   --text-display: 3rem;
   --text-display--line-height: 1.1;
+  --text-heading-sm: 1.5rem;
+  --text-heading-sm--line-height: 1.35;
   --text-heading: 2rem;
   --text-heading--line-height: 1.25;
   --text-heading--letter-spacing: -0.1px;
   --text-title: 1.25rem;
   --text-title--line-height: 1.2;
   --text-title--letter-spacing: 0.25px;
+  --text-body-sm: 0.9375rem;
+  --text-body-sm--line-height: 1.65;
   --text-body: 1.125rem;
   --text-body--line-height: 1.55;
   --text-tab: 1rem;
@@ -52,6 +58,9 @@
   --text-small: 0.875rem;
   --text-small--line-height: 2;
   --text-small--letter-spacing: 0.25px;
+  --text-eyebrow-sm: 0.75rem;
+  --text-eyebrow-sm--line-height: 3;
+  --text-eyebrow-sm--letter-spacing: 5px;
   --text-eyebrow: 0.875rem;
   --text-eyebrow--line-height: 3;
   --text-eyebrow--letter-spacing: 5px;
@@ -73,6 +82,11 @@
 }
 
 @layer base {
+  /* the hero and feature pills run off the right/left edge */
+  main {
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--color-white);
     color: var(--color-blue-950);
@@ -93,6 +107,50 @@
 
   &:hover {
     color: var(--color-red-600);
+  }
+}
+
+/* Filled / outlined buttons: same box, colour set by the variant */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding-inline: 0.875rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-button);
+  font-size: var(--text-small);
+  font-weight: 500;
+  letter-spacing: var(--text-small--letter-spacing);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  @variant md {
+    padding-inline: 1.5rem;
+  }
+}
+
+@utility btn-blue {
+  background-color: var(--color-blue-600);
+  color: var(--color-white);
+
+  &:hover {
+    border-color: var(--color-blue-600);
+    background-color: var(--color-white);
+    color: var(--color-blue-600);
+  }
+}
+
+@utility btn-grey {
+  background-color: var(--color-grey-50);
+  color: var(--color-grey-600);
+
+  &:hover {
+    border-color: var(--color-grey-600);
+    background-color: var(--color-white);
   }
 }
 
