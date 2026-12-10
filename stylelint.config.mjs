@@ -19,6 +19,7 @@ export default {
     'at-rule-no-deprecated': [true, { ignoreAtRules: ['apply'] }],
     'at-rule-prelude-no-invalid': [true, { ignoreAtRules: ['apply'] }],
     'import-notation': 'string',
+    'nesting-selector-no-missing-scoping-root': [true, { ignoreAtRules: ['utility'] }],
     // Tailwind theme namespaces: --color-*: initial, --text-x--line-height
     'custom-property-pattern': null,
     // blank lines group tokens inside @theme

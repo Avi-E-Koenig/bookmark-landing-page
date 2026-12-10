@@ -79,3 +79,62 @@
     font-family: var(--font-sans);
   }
 }
+
+/* Page width: 1110px content column (Figma desktop), 2rem gutters below that */
+@utility wrapper {
+  width: min(100% - 4rem, 69.375rem);
+  margin-inline: auto;
+}
+
+/* Header nav links: the one bundle repeated in markup, so it gets a name */
+@utility nav-link {
+  border-radius: var(--radius-button);
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-red-600);
+  }
+}
+
+@utility social-link {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: var(--radius-button);
+  color: var(--color-white);
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-red-400);
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-blue-600);
+    outline-offset: 3px;
+  }
+
+  /* the blue ring would vanish on the blue CTA and be faint on navy */
+  :where(.bg-blue-600, .bg-blue-950, [data-menu]) :focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
