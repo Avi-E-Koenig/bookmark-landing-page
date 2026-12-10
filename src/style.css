@@ -289,6 +289,75 @@
   }
 }
 
+@utility btn-red {
+  background-color: var(--color-red-600);
+  color: var(--color-white);
+
+  &:hover {
+    border-color: var(--color-red-600);
+    background-color: var(--color-white);
+    color: var(--color-red-600);
+  }
+}
+
+/* Newsletter field. The error state hangs off aria-invalid, so what the
+   screen reader is told and what is shown can't drift apart. */
+@utility field {
+  border-radius: var(--radius-button);
+  text-align: left;
+
+  &:has([aria-invalid='true']) {
+    background-color: var(--color-red-600);
+  }
+}
+
+@utility field-input {
+  width: 100%;
+  min-height: 3rem;
+  padding-inline: 1.25rem 3rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-button);
+  background-color: var(--color-white);
+  color: var(--color-blue-950);
+  font-size: var(--text-small);
+  letter-spacing: var(--text-small--letter-spacing);
+
+  &::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-red-600);
+  }
+}
+
+@utility field-icon {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  display: none;
+  translate: 0 -50%;
+
+  [aria-invalid='true'] + & {
+    display: block;
+  }
+}
+
+@utility field-error {
+  padding: 0.375rem 0.625rem;
+  color: var(--color-white);
+  font-size: var(--text-error);
+  font-style: italic;
+  font-weight: 500;
+  line-height: var(--text-error--line-height);
+  letter-spacing: var(--text-error--letter-spacing);
+
+  &:empty {
+    display: none;
+  }
+}
+
 @utility social-link {
   display: grid;
   place-items: center;

@@ -425,6 +425,54 @@
           <a class="btn btn-blue" href="#">More Info</a>
         </div>
       </section>
+
+      <section
+        class="mt-36 bg-blue-600 py-16 text-white lg:mt-40 lg:py-18"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="wrapper max-w-[27.625rem] text-center">
+          <p class="text-eyebrow-sm font-medium uppercase md:text-eyebrow md:font-semibold">
+            35,000+ already joined
+          </p>
+          <h2 id="contact-title" class="mt-4 text-heading-sm font-medium md:text-heading">
+            Stay up-to-date with what we’re doing
+          </h2>
+
+          <!-- novalidate: our script shows the designed error instead of the
+               browser bubble; type="email" still gives mobile the @ keyboard -->
+          <form
+            class="mt-9 flex flex-col gap-4 md:flex-row md:items-start"
+            action="#"
+            novalidate
+            data-newsletter
+          >
+            <div class="grow field" data-field>
+              <label class="sr-only" for="email">Email address</label>
+              <div class="relative">
+                <input
+                  class="field-input"
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="Enter your email address"
+                  required
+                />
+                <img
+                  class="field-icon"
+                  src="./images/icon-error.svg"
+                  alt=""
+                  width="20"
+                  height="20"
+                />
+              </div>
+              <p class="field-error" id="email-error" data-error></p>
+            </div>
+            <button class="btn btn-red" type="submit">Contact Us</button>
+          </form>
+        </div>
+      </section>
     </main>
   </body>
 </html>
