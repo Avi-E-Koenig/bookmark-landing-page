@@ -1,113 +1,156 @@
-# Frontend Mentor - Bookmark landing page
+# Frontend Mentor - Bookmark landing page solution
 
-![Design preview for the Bookmark landing page coding challenge](preview.jpg)
+This is a solution to the [Bookmark landing page challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/bookmark-landing-page-5d0b588a9edda32581d29158). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [How the CSS is organised: Tailwind v4 with the design tokens in `@theme`](#how-the-css-is-organised-tailwind-v4-with-the-design-tokens-in-theme)
+  - [Tailwind's downsides, and what I did about them](#tailwinds-downsides-and-what-i-did-about-them)
+  - [The tabs, the FAQ and the menu](#the-tabs-the-faq-and-the-menu)
+  - [The newsletter form](#the-newsletter-form)
+  - [Where I changed the design, and why](#where-i-changed-the-design-and-why)
+  - [What I learned](#what-i-learned)
+  - [What tripped me up](#what-tripped-me-up)
+  - [Checks](#checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+A landing page for a bookmark manager browser extension: hero, a tabbed features section, three download cards, an FAQ accordion, a newsletter form with error states and a footer. Built for Frontend Mentor's Advanced CSS techniques path, whose CSS frameworks article asks for this challenge to be built with a framework. I used Tailwind CSS v4 and wrote every class by hand.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this landing page and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the site depending on their device's screen size
-- See hover states for all interactive elements on the page
+- See hover and focus states for all interactive elements on the page
 - Receive an error message when the newsletter form is submitted if:
   - The input field is empty
   - The email address is not formatted correctly
 
-For this challenge you'll need to:
+### Screenshot
 
-- Create the rounded blue background shape with code
-- Change the `fill` and `stroke` color of the SVGs at specific points (the challenge can be completed using the single `logo-bookmark.svg` file provided)
+![The Bookmark landing page at desktop width: header, hero with the tablet illustration, and the features tabs](./screenshot.jpg)
 
-### Want some support on the challenge? 
+<img src="./screenshot-mobile.jpg" alt="The Bookmark landing page on a 375px phone" width="375">
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+### Links
 
-## Where to find everything
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Repository URL: [github.com/Avi-E-Koenig/bookmark-landing-page](https://github.com/Avi-E-Koenig/bookmark-landing-page)
+- Live Site URL: [avi-e-koenig.github.io/bookmark-landing-page](https://avi-e-koenig.github.io/bookmark-landing-page/)
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+## My process
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+Colours, the type presets, spacing, radii and shadows come from the Figma file. It has mobile (375px), tablet (768px) and desktop (1440px) frames, an active-states frame for each, the other two tabs and the open menu, and each layout was compared with its frame.
 
-If you would like the Figma design file to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### Built with
 
-You will find all the required assets in the `/images` folder. The assets are already optimized.
+- Semantic HTML5: `<header>` with two navs (desktop and the menu dialog), `<main>` with labelled `<section>`s, `<footer>`
+- [Tailwind CSS v4](https://tailwindcss.com/) through `@tailwindcss/vite`, configured in CSS (`@theme`, `@utility`), no `tailwind.config.js`
+- [Vite](https://vite.dev/) for the dev server and the build
+- TypeScript for the menu, the tabs and the form (three small modules)
+- A native `<dialog>` for the mobile menu, `<details>`/`<summary>` for the FAQ
+- Rubik, self-hosted from Fontsource and bundled by Vite
+- Stylelint (`stylelint-config-standard`, taught Tailwind's at-rules), Prettier with `prettier-plugin-tailwindcss` for a stable class order
+- GitHub Actions to build and deploy `dist/` to GitHub Pages
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+### Running it locally
 
-## Using AI coding assistants
+```bash
+npm ci
+npm run dev        # http://localhost:5173
+npm run build      # type-check, then build to dist/
+npm run lint:css
+```
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### How the CSS is organised: Tailwind v4 with the design tokens in `@theme`
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+Everything lives in one file, `src/style.css`, in three parts:
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+1. **`@theme`: the design tokens.** Each Figma variable becomes a theme variable, and Tailwind generates the utilities from them: `--color-blue-600` gives `bg-blue-600` and `text-blue-600`, `--text-heading` (with its `--line-height` and `--letter-spacing`) gives `text-heading`. Tailwind's default palette, font sizes and breakpoints are reset with `--color-*: initial` and friends, so only the design's values exist and an off-design colour can't sneak in. The mobile type presets are `-sm` variants (`text-heading-sm md:text-heading`). Breakpoints are the Figma frames: `md` = 48rem (tablet), `lg` = 64rem (desktop layout).
+2. **`@utility`: named components.** Where the same bundle of styles repeats, or a piece has states that read badly as utilities, it gets one name: `btn` with `btn-blue` / `btn-grey` / `btn-red`, `tab` and `tab-label`, `feature-media`, `download-card`, `dotted-rule`, `faq-question` / `faq-arrow`, `field` / `field-input` / `field-error`, `nav-link`, `footer-link`, `social-link`, and `wrapper` (the 1110px content column). Because they are `@utility`s, not plain classes, they sit in Tailwind's utilities layer and still take variants (`md:`, `hover:`).
+3. **`@layer base`:** the body colours and font, one `:focus-visible` ring for everything, smooth scrolling and the reduced-motion rule.
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+Layout and one-off spacing stay as utilities in the HTML, so each section's layout can be read where it is used.
 
-## Building your project
+Behaviour hooks are `data-` attributes (`data-menu`, `data-tabs`, `data-newsletter`), never classes. State is styled off ARIA (`[aria-selected='true']`, `[aria-invalid='true']`, `details[open]`), so what assistive technology is told and what is shown can't drift apart.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+### Tailwind's downsides, and what I did about them
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+The CSS frameworks article lists three; each had an answer here:
 
-## Deploying your project
+- **Cluttered HTML.** Repeated bundles became named `@utility`s, so a button is `btn btn-blue`, not twelve classes copied six times. Prettier's Tailwind plugin keeps the remaining class lists in one predictable order.
+- **No semantic classes.** The `@utility` names are the semantic layer (`download-card`, `faq-question`), and they're documented in one file.
+- **Inconsistency without a design system.** Resetting the default theme means only the Figma tokens generate utilities, so `text-gray-500` or `bg-red-500` simply don't exist in this project. A few layout measurements (the hero's column width, the pill positions) are arbitrary values, because they are one-off geometry rather than reusable tokens.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+### The tabs, the FAQ and the menu
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+- **Features tabs** follow the [WAI-ARIA tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) with automatic activation: Left/Right arrows (wrapping), Home and End, roving `tabindex` so only the selected tab is a Tab stop, and each panel labelled by its tab. Without JavaScript the tablist stays `hidden` and all three panels show one after another. All three illustrations share one box sized from the Figma frame, and the blue pill behind them is sized in container query units (`cqw`) of that box, so it stays put when the tab changes and scales with the screen.
+- **FAQ** is `<details>`/`<summary>`: keyboard, open/closed state for screen readers and a no-JS fallback, with no script. The default marker is replaced by the design's arrow, which turns and goes red when open.
+- **Menu**: below 1024px a button opens a `<dialog>` with `showModal()`, so the browser handles the focus trap, Escape and returning focus to the button. The links close it so the page can scroll to the section, and widening to desktop closes it too.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+The logo and the social icons are each drawn once as an SVG `<symbol>` and placed with `<use>`. The logo's wordmark uses `currentColor` and the circle and mark read two custom properties, so the same symbol is navy in the header, white in the menu and white with a blue circle in the footer.
 
-## Create a custom `README.md`
+### The newsletter form
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+`novalidate` turns off the browser's bubble so the designed error shows instead; `type="email"` still brings up the email keyboard on phones. On submit, an empty field shows "Whoops, please enter your email" and a malformed one "Whoops, make sure it's an email". `aria-invalid` and `aria-describedby` are set only while an error shows, and focus moves to the field, so the message is read out with it; I left out a live region so it isn't announced twice. After a failed submit the field re-checks as you type. There's no back end and no success design, so a valid submit clears the field.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+### Where I changed the design, and why
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+Each change fixes a measured WCAG AA failure; everything else matches the Figma file.
 
-## Submitting your solution
+| Text                                                           | Design               | Ratio  | Built with               | Ratio  |
+| -------------------------------------------------------------- | -------------------- | ------ | ------------------------ | ------ |
+| Body text, browser versions, placeholder (on white)            | navy at 50%, #9294a2 | 3.01:1 | navy at 65%, **#717586** | 4.57:1 |
+| "Get it on Firefox"                                            | grey-600 at 75%      | 3.53:1 | grey-600 at 100%         | 6.23:1 |
+| Red text on white (hover, LOGIN), white on red (button, error) | #fa5959              | 3.16:1 | **#cd4949**              | 4.52:1 |
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+The design red stays where it isn't text: the tab bar, input border, FAQ arrow and error icon (non-text needs 3:1). One known gap: the footer links' hover red on navy is 4.45:1, a hair under 4.5:1. I kept the design colour there because the darker red is worse on navy (3.1:1) and the link is still readable in its normal white state.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+### What I learned
 
-## Sharing your solution
+**Tailwind v4 is configured in CSS.** `@theme` replaces `tailwind.config.js`, and `@utility` replaces plugins for custom classes. Resetting a namespace with `initial` turned the framework into a design-system guard rather than a default palette.
 
-There are multiple places you can share your solution:
+**`@utility` works with variants and nesting.** A named utility can hold `&:hover`, `@variant md { … }` and even contextual selectors (`details[open] &`), so state styling stays in one place.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+**Container units size decoration to its box, not the viewport.** The feature pill's position is a percentage of the illustration's width at every screen size, without a media query per breakpoint.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+### What tripped me up
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+- **A `@media` block inside `@utility` failed Stylelint** (`no-invalid-position-declaration`). Tailwind's own `@variant md { … }` does the same job and lints clean.
+- **My screen-size sweep reported every button below the fold as covered.** The page sets `scroll-behavior: smooth`, so the script's `scrollIntoView()` was still animating when it checked what was under each button. Asking for `behavior: 'instant'` fixed the test, not the page.
+- **The download cards stretched.** In a grid row the cards grew to the tallest one (the third card's 80px step), which moved the dotted line. `items-start` on the grid keeps each card its own height.
 
-## Got feedback for us?
+### Checks
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+- Behaviour tests in Chromium, Firefox and WebKit: tab keys, wrapping and roving tabindex; FAQ with Enter and Space; both form errors, focus on the field, re-checking while typing and clearing on success; the menu opening and closing with Escape (focus back on the button), from a link and on widening to desktop; without JavaScript, all three feature panels.
+- axe-core (WCAG 2.2 A/AA and best practices): no violations at 375px, 768px and 1440px, with the menu open, on tab 3 with an FAQ item open, and in the form's error state.
+- A sweep from 320px to 1920px in Chromium, Firefox and WebKit, with landscape phones, 200% and 400% zoom and 20px and 32px root fonts: no sideways scroll and no covered links.
+- html-validate, Stylelint and `tsc`: no errors.
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+### Continued development
 
-**Have fun building!** 🚀
+- Compare this with the same page in plain Sass: Tailwind made layout fast to write, but the stateful pieces (tabs, form) still wanted named CSS.
+- Animate the FAQ answers opening with `interpolate-size` once all three engines support it.
+
+### AI Collaboration
+
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
+
+- I chose Tailwind v4 with Vite and each change from the design. Claude read the values from the Figma file and drafted the markup, the `@theme` tokens and utilities, the scripts and this README.
+- Scripted checks compared the build with the design, ran axe-core and html-validate, ran the behaviour tests and swept screen sizes, zoom and text size in three browser engines.
+
+## Author
+
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
