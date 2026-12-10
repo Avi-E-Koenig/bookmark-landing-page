@@ -166,6 +166,143 @@
           />
         </div>
       </section>
+
+      <section class="mt-36 lg:mt-40" id="features" aria-labelledby="features-title">
+        <div class="wrapper max-w-[33.75rem] text-center">
+          <h2 id="features-title" class="text-heading-sm font-medium md:text-heading">Features</h2>
+          <p class="mt-4 text-body-sm text-muted md:text-body">
+            Our aim is to make it quick and easy for you to access your favourite websites. Your
+            bookmarks sync between your devices so you can access them on the go.
+          </p>
+        </div>
+
+        <!-- APG tabs pattern; without JS the tablist stays hidden and all three
+             panels show one after another -->
+        <div
+          class="wrapper mt-10 flex max-w-[45.625rem] flex-col md:mt-18 md:flex-row md:border-b md:border-tab-line"
+          role="tablist"
+          aria-label="Features"
+          data-tabs
+          hidden
+        >
+          <button
+            class="tab"
+            id="tab-bookmarking"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-bookmarking"
+          >
+            <span class="tab-label">Simple Bookmarking</span>
+          </button>
+          <button
+            class="tab"
+            id="tab-searching"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-searching"
+            tabindex="-1"
+          >
+            <span class="tab-label">Speedy Searching</span>
+          </button>
+          <button
+            class="tab"
+            id="tab-sharing"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-sharing"
+            tabindex="-1"
+          >
+            <span class="tab-label">Easy Sharing</span>
+          </button>
+        </div>
+
+        <div class="wrapper">
+          <div
+            class="mt-18 grid items-center gap-18 text-center lg:grid-cols-[minmax(0,33.5rem)_minmax(0,1fr)] lg:gap-[7.5rem] lg:text-left"
+            id="panel-bookmarking"
+            role="tabpanel"
+            aria-labelledby="tab-bookmarking"
+            tabindex="0"
+          >
+            <!-- Decorative; the box keeps one size for all three illustrations so
+               the pill (sized in container units) doesn't jump between tabs -->
+            <div class="feature-media">
+              <img
+                class="mx-auto w-[100.0%]"
+                src="./images/illustration-features-tab-1.svg"
+                alt=""
+                width="536"
+                height="346"
+              />
+            </div>
+            <div class="lg:max-w-[28.125rem]">
+              <h3 class="text-heading-sm font-medium md:text-heading">Bookmark in one click</h3>
+              <p class="mt-4 text-body-sm text-muted md:text-body lg:mt-6">
+                Organize your bookmarks however you like. Our simple drag-and-drop interface gives
+                you complete control over how you manage your favourite sites.
+              </p>
+              <a class="mt-8 btn btn-blue max-md:hidden" href="#">More Info</a>
+            </div>
+          </div>
+          <div
+            class="mt-18 grid items-center gap-18 text-center lg:grid-cols-[minmax(0,33.5rem)_minmax(0,1fr)] lg:gap-[7.5rem] lg:text-left"
+            id="panel-searching"
+            role="tabpanel"
+            aria-labelledby="tab-searching"
+            tabindex="0"
+          >
+            <!-- Decorative; the box keeps one size for all three illustrations so
+               the pill (sized in container units) doesn't jump between tabs -->
+            <div class="feature-media">
+              <img
+                class="mx-auto w-[89.2%]"
+                src="./images/illustration-features-tab-2.svg"
+                alt=""
+                width="478"
+                height="416"
+              />
+            </div>
+            <div class="lg:max-w-[28.125rem]">
+              <h3 class="text-heading-sm font-medium md:text-heading">Intelligent search</h3>
+              <p class="mt-4 text-body-sm text-muted md:text-body lg:mt-6">
+                Our powerful search feature will help you find saved sites in no time at all. No
+                need to trawl through all of your bookmarks.
+              </p>
+              <a class="mt-8 btn btn-blue max-md:hidden" href="#">More Info</a>
+            </div>
+          </div>
+          <div
+            class="mt-18 grid items-center gap-18 text-center lg:grid-cols-[minmax(0,33.5rem)_minmax(0,1fr)] lg:gap-[7.5rem] lg:text-left"
+            id="panel-sharing"
+            role="tabpanel"
+            aria-labelledby="tab-sharing"
+            tabindex="0"
+          >
+            <!-- Decorative; the box keeps one size for all three illustrations so
+               the pill (sized in container units) doesn't jump between tabs -->
+            <div class="feature-media">
+              <img
+                class="mx-auto w-[82.1%]"
+                src="./images/illustration-features-tab-3.svg"
+                alt=""
+                width="440"
+                height="380"
+              />
+            </div>
+            <div class="lg:max-w-[28.125rem]">
+              <h3 class="text-heading-sm font-medium md:text-heading">Share your bookmarks</h3>
+              <p class="mt-4 text-body-sm text-muted md:text-body lg:mt-6">
+                Easily share your bookmarks and collections with others. Create a shareable link
+                that you can send at the click of a button.
+              </p>
+              <a class="mt-8 btn btn-blue max-md:hidden" href="#">More Info</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>

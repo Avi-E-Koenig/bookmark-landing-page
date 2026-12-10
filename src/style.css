@@ -154,6 +154,86 @@
   }
 }
 
+/* Feature tabs: stacked rows with dividers on mobile, one row from 48rem.
+   The red bar is on the label on mobile (as wide as the text) and on the
+   whole tab from 48rem, so the label is only positioned below 48rem. */
+@utility tab {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid var(--color-tab-line);
+  color: rgb(from var(--color-blue-950) r g b / 75%);
+  font-size: var(--text-body-sm);
+  letter-spacing: var(--text-tab--letter-spacing);
+  transition: color 0.2s ease;
+
+  &:first-child {
+    border-top: 1px solid var(--color-tab-line);
+  }
+
+  &:hover {
+    color: var(--color-red-600);
+  }
+
+  &[aria-selected='true'] {
+    color: var(--color-blue-950);
+  }
+
+  &[aria-selected='true'] .tab-label::after {
+    content: '';
+    position: absolute;
+    inset: auto -0.75rem 0;
+    height: 4px;
+    background-color: var(--color-red-400);
+  }
+
+  @variant md {
+    flex: 1;
+    border: 0;
+    font-size: var(--text-tab);
+
+    &:first-child {
+      border: 0;
+    }
+
+    &[aria-selected='true'] .tab-label::after {
+      inset-inline: 0;
+    }
+  }
+}
+
+@utility tab-label {
+  position: relative;
+  padding-block: 1.125rem;
+  line-height: var(--text-tab--line-height);
+
+  @variant md {
+    position: static;
+    padding-block: 0 1.75rem;
+  }
+}
+
+/* One box for all three feature illustrations; the pill is sized in
+   container units (cqw) of this box, measured off the Figma desktop frame */
+@utility feature-media {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 536 / 435;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 15.5cqw;
+    right: 12cqw;
+    width: 100vw;
+    height: 65.7cqw;
+    border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+    background-color: var(--color-blue-600);
+  }
+}
+
 @utility social-link {
   display: grid;
   place-items: center;
