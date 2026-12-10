@@ -246,6 +246,49 @@
   background: url('../images/bg-dots.svg') repeat-x top left / auto 4px;
 }
 
+@utility faq-item {
+  border-top: 1px solid var(--color-divider);
+}
+
+@utility faq-question {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.25rem;
+  font-size: var(--text-body-sm);
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  /* the arrow replaces the default marker */
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    color: var(--color-red-600);
+  }
+
+  @variant md {
+    font-size: var(--text-body);
+  }
+}
+
+@utility faq-arrow {
+  flex-shrink: 0;
+  color: var(--color-blue-600);
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+
+  details[open] & {
+    color: var(--color-red-400);
+    transform: rotate(180deg);
+  }
+}
+
 @utility social-link {
   display: grid;
   place-items: center;
