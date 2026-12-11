@@ -68,6 +68,9 @@
   --text-error--line-height: 1.2;
   --text-error--letter-spacing: 0.25px;
 
+  /* Mobile menu links and Login button */
+  --tracking-menu: 2.3px;
+
   --radius-button: 5px;
   --radius-card: 15px;
   --radius-pill: 316.5px;
