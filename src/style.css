@@ -75,6 +75,9 @@
   --shadow-card: 0 10px 10px rgb(73 93 207 / 5%);
   --shadow-button: 0 8px 4px rgb(73 93 207 / 5%);
 
+  /* Section intro column (heading + paragraph): max-w-intro */
+  --container-intro: 33.75rem;
+
   /* Figma frames: 375 mobile, 768 tablet, 1440 desktop */
   --breakpoint-*: initial;
   --breakpoint-md: 48rem;
