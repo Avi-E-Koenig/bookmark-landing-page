@@ -78,6 +78,10 @@
   /* Section intro column (heading + paragraph): max-w-intro */
   --container-intro: 33.75rem;
 
+  /* Feature tab panels: illustration column and copy width */
+  --container-feature-art: 33.5rem;
+  --container-feature-copy: 28.125rem;
+
   /* Figma frames: 375 mobile, 768 tablet, 1440 desktop */
   --breakpoint-*: initial;
   --breakpoint-md: 48rem;
