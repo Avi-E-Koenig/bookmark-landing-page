@@ -91,7 +91,7 @@ The CSS frameworks article lists three; each had an answer here:
 
 - **Cluttered HTML.** Repeated bundles became named `@utility`s, so a button is `btn btn-blue`, not twelve classes copied six times. Prettier's Tailwind plugin keeps the remaining class lists in one predictable order.
 - **No semantic classes.** The `@utility` names are the semantic layer (`download-card`, `faq-question`), and they're documented in one file.
-- **Inconsistency without a design system.** Resetting the default theme means only the Figma tokens generate utilities, so `text-gray-500` or `bg-red-500` simply don't exist in this project. A few layout measurements (the hero's column width, the pill positions) are arbitrary values, because they are one-off geometry rather than reusable tokens.
+- **Inconsistency without a design system.** Resetting the default theme means only the Figma tokens generate utilities, so `text-gray-500` or `bg-red-500` simply don't exist in this project. One-off geometry (the hero's column width, the pill positions) stays as arbitrary values. A measurement that repeats is a token: after community feedback the section intro width (`max-w-intro`), the feature panels' columns (`--container-feature-art`, `max-w-feature-copy`) and the menu letter-spacing (`tracking-menu`) got names, and a `gap-[7.5rem]` became the scale step `gap-30`. Otherwise an arbitrary value can route around the reset and drift to a near value.
 
 ### The tabs, the FAQ and the menu
 
